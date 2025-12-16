@@ -1,0 +1,44 @@
+
+
+
+[#Menu	: GateWay Of Tally]
+	
+
+Add	: Key Item	: After	: @@locIndentUtilities	: @@MenuIndent		: I : Menu	: PurchasesFuntion
+
+
+
+[Menu: PurchasesFuntion]
+	
+	Title		: $$LocaleString:"DownLoad Transcations"
+		
+	Indent		: @@PurchasesIndent
+	
+	Key Item	: "DownLoad Purchases"	: P	: Call	: DownLoad_PurchasesFuntion
+	
+	
+
+[Collection	: GCR_Purchases]
+	
+	Data Source  :	File JSON	: @@GCR_Purchases_JsonRootPath
+	JSON Object  :	GCR_Purchases_Voucher
+	Client Only  :	Yes
+	Fetch        :	.*.
+	
+[Object	: GCR_Purchases_Voucher]
+	
+	
+	Collection	:	message					: message
+	
+[Object	: message]
+	
+	Storage		: tallycode					: String
+    Storage		: tallyname					: String
+    Storage		: tallyserialno				: String
+	Storage		: salesguid					: String			
+    Storage		: ipaddress					: String
+	Storage		: systemname    			: String
+    Storage		: createduser   			: String
+	Storage		: requesttype				: String
+	
+	
